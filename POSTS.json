@@ -1,10 +1,1 @@
-{
-  "account": "musafirlah",
-  "play_code": "makefun-soybean-crocus-bulb",
-  "posts": [
-    {"url": "https://x.com/musafirlah/status/2136091788293382307", "in_reply_to_or_quote_of": "https://x.com/makefunai/status/2135893486989656467"},
-    {"url": "https://x.com/musafirlah/status/2136092074714017932", "in_reply_to_or_quote_of": "https://x.com/makefunai/status/2135761470118060515"},
-    {"url": "https://x.com/musafirlah/status/2136092229206941728", "in_reply_to_or_quote_of": "https://x.com/makefunai/status/2135383758165700942"},
-    {"url": "https://x.com/musafirlah/status/2136092404352495954", "in_reply_to_or_quote_of": "https://x.com/makefunai/status/2135251416159809589"}
-  ]
-}
+{"posts": ["https://x.com/musafirlah/status/2136091788293382307", "https://x.com/musafirlah/status/2136092074714017932", "https://x.com/musafirlah/status/2136092229206941728", "https://x.com/musafirlah/status/2136092404352495954"]}
