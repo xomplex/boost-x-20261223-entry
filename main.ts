@@ -1,15 +1,22 @@
-// Validator for POSTS.json — deterministic shape check for the boost-x entry.
-// Exits non-zero on any malformed or duplicate post URL.
-const data = JSON.parse(await Deno.readTextFile(new URL("./POSTS.json", import.meta.url)));
-const errors: string[] = [];
-if (!Array.isArray(data.posts) || data.posts.length < 1 || data.posts.length > 4) {
-  errors.push("posts must be an array of 1-4 URLs");
+import {readFileSync} from "node:fs";
+
+const data = JSON.parse(
+  readFileSync(new URL("./POSTS.json", import.meta.url), "utf8"),
+);
+const posts = data.posts;
+if (!Array.isArray(posts) || posts.length < 1 || posts.length > 4) {
+  console.error("POSTS.json must contain 1-4 posts");
+  process.exit(1);
 }
-const seen = new Set<string>();
-for (const url of data.posts ?? []) {
-  if (!/^https:\/\/x\.com\/musafirlah\/status\/\d+$/.test(url)) errors.push(`bad post url: ${url}`);
-  if (seen.has(url)) errors.push(`duplicate post: ${url}`);
-  seen.add(url);
+const pattern = /^https:\/\/x\.com\/musafirlah\/status\/\d+$/;
+for (const post of posts) {
+  if (typeof post !== "string" || !pattern.test(post)) {
+    console.error(`Invalid post URL: ${post}`);
+    process.exit(1);
+  }
 }
-if (errors.length) { console.error(errors.join("\n")); Deno.exit(1); }
-console.log(`OK: ${data.posts.length} posts listed for boost-x`);
+if (new Set(posts).size !== posts.length) {
+  console.error("POSTS.json contains duplicate posts");
+  process.exit(1);
+}
+console.log("OK");
